@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "openarbeitsschutz": {
+      "type": "http",
+      "url": "${user_config.instance_url}/mcp"
+    }
+  }
+}

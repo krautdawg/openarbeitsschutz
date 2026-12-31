@@ -1,0 +1,17 @@
+{
+  "name": "openarbeitsschutz",
+  "owner": {
+    "name": "OpenArbeitsschutz",
+    "url": "https://github.com/krautdawg/openarbeitsschutz"
+  },
+  "metadata": {
+    "description": "OpenArbeitsschutz: plan the week's occupational-safety work of a small business with Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "openarbeitsschutz",
+      "source": "./plugins/openarbeitsschutz",
+      "description": "See what is due in the occupational safety of a small business in Germany, and plan instructions and tasks, in your OpenArbeitsschutz installation."
+    }
+  ]
+}

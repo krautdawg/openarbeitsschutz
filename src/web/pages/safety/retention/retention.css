@@ -1,0 +1,13 @@
+/* Settings, retention: one block per type with its rule on top. */
+.keep-type { margin-top: var(--s-6); }
+.keep-type h3 { margin: 0 0 var(--s-1); font-size: var(--text-lg); }
+.keep-type .keep-rule { max-width: 68ch; margin: 0 0 var(--s-3); color: var(--ink-2); font-size: var(--text-sm); }
+.keep-rows { margin: 0; padding: 0; border-top: 3px solid var(--ink); list-style: none; }
+.keep-rows label { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 var(--s-3); align-items: center; min-height: var(--control-h); padding-block: var(--s-2); border-bottom: 1px solid var(--line-strong); cursor: pointer; overflow-wrap: anywhere; }
+.keep-rows label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.keep-rows input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+.keep-rows small { color: var(--ink-2); font-size: var(--text-sm); }
+.keep-rows .all { font-weight: 700; }
+.keep-end { margin-top: var(--s-6); }
+.keep-end .alert p { margin: 0; }
+@media (max-width: 560px) { .keep-rows label { grid-template-columns: 24px minmax(0, 1fr); } .keep-rows small { grid-column: 2; } .keep-end .btn { width: 100%; } }

@@ -1,0 +1,32 @@
+/* /mappe: what goes in on the left, what that means on the right. */
+.folder { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--s-6) var(--s-7); grid-template-rows: auto 1fr; align-items: start; }
+/* The finished folder comes first on a phone and stands on the right beside the list. */
+.folder-main { grid-column: 1; grid-row: 1 / span 2; min-width: 0; }
+.folder-ready, .folder aside { grid-column: 2; }
+.folder h2 { margin-bottom: var(--s-3); }
+.parts { min-width: 0; margin: 0; padding: 0; border: 0; }
+.parts legend { float: left; width: 100%; padding: 0 0 var(--s-3); font-size: var(--text-xl); font-weight: 700; line-height: 1.25; }
+.parts legend + * { clear: both; }
+.parts label { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: var(--s-1) var(--s-3); align-items: center; min-height: 56px; padding-block: var(--s-2); border-bottom: 1px solid var(--line-strong); cursor: pointer; }
+.parts label:first-of-type { border-top: 3px solid var(--ink); }
+.parts input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+.parts label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.parts label:has(:disabled) { cursor: default; }
+.parts b { font-weight: 700; }
+.parts small { color: var(--ink-2); font-size: var(--text-sm); text-align: right; }
+.parts label:not(:has(:checked)) b { font-weight: 400; color: var(--ink-2); }
+.folder .missing { margin: 0; padding-left: 2em; max-width: 68ch; }
+.folder .missing li { padding-block: 6px; overflow-wrap: anywhere; }
+.folder .missing li::marker { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.folder-ready { display: grid; gap: var(--s-3); padding: var(--s-5); --cut: 32px; background: var(--surface); clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%); }
+.folder-ready h2, .folder-ready p { margin: 0; }
+.folder-ready h2 { padding-right: var(--s-5); font-size: var(--text-lg); }
+.give { display: grid; gap: var(--s-4); margin: 0; }
+.give dt { font-weight: 700; }
+.give dd { margin: var(--s-1) 0 0; color: var(--ink-2); font-size: var(--text-sm); }
+.folder-note { margin-bottom: var(--s-5); }
+@media (max-width: 1100px) {
+  .folder { grid-template-columns: minmax(0, 1fr); }
+  .folder-main, .folder-ready, .folder aside { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 480px) { .parts label { grid-template-columns: 24px minmax(0, 1fr); } .parts small { grid-column: 2; text-align: left; } }

@@ -1,0 +1,37 @@
+name: Frist oder Liste
+description: Eine Frist oder Quelle stimmt nicht, oder eine Liste lässt sich nicht einlesen. (English is fine, too.)
+title: "[Frist oder Liste]: "
+labels: ["intervals-or-import"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Häng Deine Liste nie an, auch nicht geschwärzt.** Die Überschriften der Spalten reichen uns. Bitte nichts zur Gesundheit von Personen. (Never attach your list, the column headings are enough. Nothing about anybody's health, please.)
+  - type: dropdown
+    id: art
+    attributes:
+      label: Worum geht es? · What is it about?
+      options:
+        - Eine Frist oder ihre Quelle stimmt nicht
+        - Ein Wert meines Unfallversicherungsträgers fehlt
+        - Einlesen einer Liste
+    validations:
+      required: true
+  - type: input
+    id: traeger
+    attributes:
+      label: Unfallversicherungsträger · Accident insurer
+      description: Nur bei einer Frist.
+      placeholder: z. B. BG BAU
+  - type: textarea
+    id: angaben
+    attributes:
+      label: Was steht in der App, und was wäre richtig? · What does the app say, and what would be right?
+      description: Bei einer Frist der Wert, die Vorschrift mit Paragraf und der Link zur Quelle. Bei einer Liste das Format (XLSX oder CSV), das Programm, aus dem sie kommt, und die Überschriften mit einer erfundenen Zeile.
+    validations:
+      required: true
+  - type: textarea
+    id: herkunft
+    attributes:
+      label: Wie hast Du uns gefunden, und was nutzt Du heute? · How did you find us, and what do you use today?
+      description: Freiwillig. Zum Beispiel Suche, Zeitung, Empfehlung; Papier, Excel oder ein anderes Programm.

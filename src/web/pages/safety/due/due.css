@@ -1,0 +1,28 @@
+/* The due list: one place per entry, its facts beside it, one button. */
+.due-group { margin-top: var(--s-6); }
+.due-group > h3, .due-group > summary { display: flex; align-items: baseline; gap: var(--s-2); margin: 0; padding-bottom: var(--s-2); border-bottom: 3px solid var(--ink); font-size: var(--text-lg); font-weight: 700; line-height: 1.25; }
+.due-group > summary { align-items: center; min-height: var(--control-h); cursor: pointer; }
+.due-group > summary::marker { content: none; }
+.due-group > summary::-webkit-details-marker { display: none; }
+.due-group > summary > svg { flex: none; transition: rotate var(--t-fast) var(--ease); }
+.due-group[open] > summary > svg { rotate: 90deg; }
+.due-group .count { color: var(--ink-2); font-weight: 400; }
+.due-rows { margin: 0; padding: 0; list-style: none; }
+.due-rows li { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr) 220px; gap: var(--s-2) var(--s-5); align-items: center; padding-block: var(--s-3); border-bottom: 1px solid var(--line-strong); }
+.due-rows .due-facts { margin: 0; font-size: var(--text-sm); color: var(--ink-2); max-width: 60ch; }
+.due-rows .due-facts b { display: block; color: var(--ink); font-size: var(--text-md); }
+
+.gap-rows { max-width: 68ch; margin: 0; padding: 0; border-top: 3px solid var(--ink); list-style: none; }
+.gap-rows li { border-bottom: 1px solid var(--line-strong); }
+.gap-rows .go { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: var(--control-h); padding-block: var(--s-3); color: inherit; font-weight: 700; text-decoration: none; }
+.gap-rows .go:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.gap-rows .go svg { flex: none; }
+.gap-rows p { margin: calc(-1 * var(--s-2)) 0 var(--s-3); color: var(--ink-2); font-size: var(--text-sm); }
+
+@media (min-width: 861px) and (max-width: 1100px) { .due-rows li { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); } .due-rows .btn { grid-column: 2; justify-self: start; } }
+@media (max-width: 860px) { .due-rows li { grid-template-columns: minmax(0, 240px) minmax(0, 1fr) 180px; } }
+@media (max-width: 640px) {
+  .due-rows li { grid-template-columns: minmax(0, 1fr); }
+  .due-rows .btn { grid-column: 1; justify-self: stretch; }
+}
+@media (prefers-reduced-motion: reduce) { .due-group > summary > svg { transition: none; } }

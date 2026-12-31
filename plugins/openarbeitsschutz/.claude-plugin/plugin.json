@@ -1,0 +1,21 @@
+{
+  "name": "openarbeitsschutz",
+  "version": "0.1.0",
+  "description": "See what is due in the occupational safety of a small business in Germany, and plan instructions and tasks, in your OpenArbeitsschutz installation. Sign-in in the browser, no token in any file.",
+  "author": {
+    "name": "OpenArbeitsschutz",
+    "url": "https://github.com/krautdawg/openarbeitsschutz"
+  },
+  "homepage": "https://github.com/krautdawg/openarbeitsschutz/blob/main/docs/agents.md",
+  "repository": "https://github.com/krautdawg/openarbeitsschutz",
+  "privacyPolicyUrl": "https://github.com/krautdawg/openarbeitsschutz/blob/main/plugins/openarbeitsschutz/README.md#privacy",
+  "license": "AGPL-3.0-only",
+  "userConfig": {
+    "instance_url": {
+      "type": "string",
+      "title": "Adresse Deiner Installation",
+      "description": "Die Adresse, unter der Deine Organisation die App betreibt, z. B. https://app.example.org (ohne /mcp).",
+      "required": true
+    }
+  }
+}

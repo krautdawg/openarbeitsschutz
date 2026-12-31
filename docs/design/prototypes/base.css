@@ -1,0 +1,31 @@
+/* Hallmark · shared base of the prototypes · theme: custom · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S4 R5 V4 · weakest: S, a base sheet is plain by nature; the subject lives in place.css */
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-x: clip; background: var(--ground); -webkit-text-size-adjust: 100%; scrollbar-color: var(--line-strong) var(--ground); }
+body { margin: 0; overflow-x: clip; background: var(--ground); color: var(--ink); font-family: var(--font-text); font-size: var(--text-md); line-height: var(--leading); font-variant-numeric: tabular-nums; font-synthesis: none; caret-color: var(--ink); }
+::selection { background: var(--ink); color: var(--ink-inverse); }
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; border: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { min-width: 0; font-family: var(--font-display); font-weight: 700; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; overflow-wrap: break-word; }
+p { text-wrap: pretty; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.i { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: var(--s-4); top: 0; z-index: 30; padding: var(--s-3) var(--s-4); background: var(--ink); color: var(--ink-inverse); transform: translateY(-120%); }
+.skip:focus { transform: none; }
+.mark { flex: none; width: 32px; height: 32px; }
+.mark .m { fill: currentColor; } .mark .g { fill: var(--paint); }
+.brand { display: inline-flex; align-items: center; gap: var(--s-3); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; color: inherit; text-decoration: none; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: var(--control-h); padding: var(--s-2) var(--s-5); border: 2px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--ink); font: 700 var(--text-md)/1.2 var(--font-text); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--t-fast) var(--ease); }
+.btn:hover { background: var(--surface-sunk); }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.check { display: flex; gap: var(--s-3); align-items: center; min-height: var(--control-h); cursor: pointer; }
+.check input { flex: none; width: 26px; height: 26px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

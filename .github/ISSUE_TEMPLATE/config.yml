@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Sicherheitslücke melden
+    url: https://github.com/krautdawg/openarbeitsschutz/security/policy
+    about: Bitte vertraulich melden, nicht als öffentliches Issue.
+  - name: Demo öffnen
+    url: https://openarbeitsschutz.saas-killer.de/app/anmelden
+    about: OpenArbeitsschutz ohne Installation ausprobieren.

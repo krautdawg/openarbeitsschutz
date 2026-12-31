@@ -1,0 +1,19 @@
+/* The wall by person: the name on the left, its places beside it; on a phone two places side by side under the name. */
+.who { margin: 0; padding: 0; border-top: 3px solid var(--ink); list-style: none; }
+.who > li { display: grid; grid-template-columns: minmax(150px, 2fr) minmax(0, 9fr); gap: var(--s-2) var(--s-5); padding-block: var(--s-4); border-bottom: 1px solid var(--line-strong); }
+.who h2 { font-size: var(--text-lg); overflow-wrap: anywhere; }
+.who h2 a { display: inline-flex; align-items: center; min-height: 32px; color: var(--ink); }
+.who p { color: var(--ink-2); font-size: var(--text-sm); }
+.sources { margin-top: var(--s-4); }
+.sources summary { display: flex; align-items: center; min-height: var(--control-h); cursor: pointer; font-weight: 600; }
+.sources dl { margin: 0; border-top: 1px solid var(--line-strong); }
+.sources dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--s-1) var(--s-5); padding-block: var(--s-3); border-bottom: 1px solid var(--line-strong); }
+.sources dt { font-weight: 700; }
+.sources dd { margin: 0; }
+
+@media (max-width: 860px) {
+  .who > li, .sources dl > div { grid-template-columns: minmax(0, 1fr); }
+  .page .places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page .places > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .places .on { padding: var(--s-3); }
+}

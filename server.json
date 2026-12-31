@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.krautdawg/openarbeitsschutz",
+  "title": "OpenArbeitsschutz",
+  "description": "Occupational-safety file for micro businesses: instructions, inspections, proofs and due dates.",
+  "repository": { "url": "https://github.com/krautdawg/openarbeitsschutz", "source": "github" },
+  "websiteUrl": "https://github.com/krautdawg/openarbeitsschutz/blob/main/docs/agents.md",
+  "version": "0.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://{host}/mcp",
+      "variables": {
+        "host": {
+          "description": "Host name of your OpenArbeitsschutz installation, e.g. app.example.org. Public demo: openarbeitsschutz.saas-killer.de",
+          "default": "openarbeitsschutz.saas-killer.de",
+          "isRequired": true
+        }
+      }
+    }
+  ]
+}

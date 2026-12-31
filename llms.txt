@@ -1,0 +1,23 @@
+# OpenArbeitsschutz
+
+> Open-source web app (AGPL-3.0-only) for small businesses in Germany, made for up to 20 employees. It keeps their occupational-safety records: instructions of employees (Unterweisungen), inspections of equipment, risk assessment and measures, each with its due date and the proof on file. It shows where a date is entered but the signed paper is missing. Self-hosted with Docker and PostgreSQL. It records and reminds; it does not judge whether a business meets its duties and does not replace the occupational physician or the safety specialist.
+
+App and guides are in German and English; the printed papers are in German. Every interval names who set it. Values are stored from the federal ordinances and for the accident insurers VBG, BGN and BGW only; no safety specialist has reviewed them yet. Lists come in as XLSX or CSV, so far tested only with invented files. The free programs of the German accident insurers are better at finding hazards. There is no register of hazardous substances, no register of check-ups, no first-aid log, no signature on screen and no account for employees. Medical data does not belong in the app.
+
+## Guides
+
+- [Anleitung (Deutsch)](https://raw.githubusercontent.com/krautdawg/openarbeitsschutz/main/docs/anleitung.md): the whole user guide in one file: setup, reading in a list, instructions, inspections, risk assessment, folder, error messages with limits, terms, what the app does not do
+- [User guide (English)](https://raw.githubusercontent.com/krautdawg/openarbeitsschutz/main/docs/guide.md): the same guide in English, with the German terms
+- [Limits and sources](https://raw.githubusercontent.com/krautdawg/openarbeitsschutz/main/docs/grenzen-und-quellen.md): every stored interval with its legal source, and what nobody has checked yet
+
+## For AI assistants
+
+- [Connecting agents (MCP)](https://raw.githubusercontent.com/krautdawg/openarbeitsschutz/main/docs/agents.md): how to connect Claude and other clients, what they may and may not do
+- [Tools of the MCP server](https://raw.githubusercontent.com/krautdawg/openarbeitsschutz/main/docs/tools.md): every operation an assistant can call, generated from the code
+- [Skill](https://raw.githubusercontent.com/krautdawg/openarbeitsschutz/main/plugins/openarbeitsschutz/skills/openarbeitsschutz/SKILL.md): how an agent works with OpenArbeitsschutz
+
+## Optional
+
+- [README](https://raw.githubusercontent.com/krautdawg/openarbeitsschutz/main/README.md): features, demo, installation
+- [Operations](https://raw.githubusercontent.com/krautdawg/openarbeitsschutz/main/docs/operations.md): installation, backup, restore, updates (German)
+- [Rules for changes to the code](https://raw.githubusercontent.com/krautdawg/openarbeitsschutz/main/AGENTS.md): for contributors (German)

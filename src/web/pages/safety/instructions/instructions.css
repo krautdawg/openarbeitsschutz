@@ -1,0 +1,70 @@
+/* People and instructions (lane l2). Shared by /beschaeftigte and /unterweisungen. */
+.back { display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--control-h); margin-bottom: var(--s-2); color: var(--ink); }
+.wall-empty { color: var(--ink-2); }
+.notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3) var(--s-5); margin-bottom: var(--s-6); padding-block: var(--s-3); border-block: 1px solid var(--line-strong); }
+.notice p { max-width: 62ch; }
+
+/* Form on the left, people on the right; on a phone one below the other. */
+.work { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-6) var(--s-7); align-items: start; }
+.work-col { display: grid; gap: var(--s-5); min-width: 0; }
+.work-col h2 { margin-bottom: var(--s-3); }
+.save-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); padding-top: var(--s-4); border-top: 3px solid var(--ink); }
+.save-row p { max-width: 46ch; color: var(--ink-2); font-size: var(--text-sm); }
+
+/* Rows to tick, large enough for a thumb. */
+.picks { min-width: 0; margin: 0; padding: 0; border: 0; }
+.picks legend { padding: 0; font-size: var(--text-lg); font-weight: 700; }
+.picks .hint { margin-block: var(--s-1) var(--s-3); color: var(--ink-2); font-size: var(--text-sm); }
+.picks ul { margin: 0; padding: 0; border-top: 1px solid var(--line-strong); list-style: none; }
+.picks ul:empty { display: none; }
+.picks .btn { margin-bottom: var(--s-3); }
+.picks li { border-bottom: 1px solid var(--line-strong); }
+.picks summary { display: flex; align-items: center; min-height: var(--control-h); cursor: pointer; font-weight: 600; }
+:is(.picks, .sources) summary::before { content: '+'; width: 1.25em; font-weight: 700; }
+:is(.picks details, .sources)[open] > summary::before { content: '\2212'; }
+.pick { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--s-3); align-items: center; min-height: 52px; padding-block: var(--s-2); cursor: pointer; }
+.pick input { width: 24px; height: 24px; margin: 0; accent-color: var(--accent); }
+.pick small { display: block; color: var(--ink-2); font-size: var(--text-sm); font-weight: 400; }
+.pick:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.pick input:focus-visible { outline: 0; }
+.picks .error { margin-top: var(--s-2); color: var(--danger); font-size: var(--text-sm); font-weight: 600; }
+
+/* Records: day, what and who, what is missing. */
+section > h2:has(+ .records) { margin-bottom: var(--s-3); }
+.records { margin: 0; padding: 0; border-top: 3px solid var(--ink); list-style: none; }
+.records li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) minmax(0, 15rem); gap: var(--s-1) var(--s-5); align-items: center; padding-block: var(--s-3); border-bottom: 1px solid var(--line-strong); }
+.records .day { font-variant-numeric: tabular-nums; }
+.records a { display: inline-flex; align-items: center; min-height: 32px; color: var(--ink); font-weight: 700; overflow-wrap: anywhere; }
+.records p { color: var(--ink-2); font-size: var(--text-sm); }
+
+/* Places in one row are equally high. */
+:is(.places, .after) > li { display: grid; }
+
+/* The signed list beside the names: compare and tick without scrolling back and forth. */
+.proof { display: grid; gap: var(--s-4); }
+.proof h2 { margin: 0; }
+.seen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-5); align-items: start; }
+.stored { margin: 0; }
+.stored img { display: block; width: 100%; max-height: 70vh; object-fit: contain; object-position: left top; background: var(--plate); outline: 1px solid var(--line-strong); outline-offset: -1px; }
+.stored figcaption a { display: inline-flex; align-items: center; min-height: var(--control-h); color: var(--ink); font-size: var(--text-sm); overflow-wrap: anywhere; }
+.after { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+.facts .long { white-space: pre-line; max-width: 62ch; }
+
+@media (max-width: 860px) {
+  .work { grid-template-columns: minmax(0, 1fr); }
+  .records a, .who h2 a { min-height: 44px; }
+  .after { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .after > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .save-row .btn { flex: 1 1 100%; }
+  .records li { grid-template-columns: minmax(0, 1fr); }
+  .seen { grid-template-columns: minmax(0, 1fr); }
+  /* The photo stays in view while the names scroll under it. */
+  .seen:has(img) .stored { position: sticky; top: 56px; z-index: 1; background: var(--ground); }
+  .seen .stored img { max-height: 36dvh; }
+  /* A focused name stops below the photo and above the bar. */
+  .seen:has(img) .pick input { scroll-margin-block: calc(36dvh + 136px) 96px; }
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .facts dd { margin-bottom: var(--s-3); }
+}

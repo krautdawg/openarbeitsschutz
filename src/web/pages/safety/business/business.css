@@ -1,0 +1,31 @@
+/* The three settings pages of the business: forms in one column, lists opened by an ink rule (DESIGN.md, "Shapes"). */
+.business section > h2 { margin-bottom: var(--s-2); }
+.business section > p { max-width: 68ch; margin: 0 0 var(--s-4); }
+.business .actions-row + p { margin-top: var(--s-4); }
+.business .actions-row { margin-top: 0; }
+.business-form { max-width: 760px; }
+.set { display: grid; gap: var(--s-3); min-width: 0; margin: 0; padding: 0; border: 0; }
+.business-form > .set { padding-top: var(--s-4); border-top: 1px solid var(--line-strong); }
+.set > legend { padding: 0; font-weight: 700; }
+.business-form > .set > legend { float: left; width: 100%; font-size: var(--text-lg); }
+.set > legend + * { clear: both; }
+.set .hint, .prose + .hint { margin: 0; color: var(--ink-2); font-size: var(--text-sm); }
+.note { margin: 0; max-width: 68ch; }
+.note:empty { display: none; }
+.save-row { align-items: center; }
+
+.rows { max-width: 760px; margin: var(--s-4) 0; padding: 0; border-top: 3px solid var(--ink); list-style: none; }
+.rows > li { padding-block: var(--s-3); border-bottom: 1px solid var(--line-strong); }
+.rows span { color: var(--ink-2); font-size: var(--text-sm); }
+.rules b, .rules > li > span { display: block; }
+.entries > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 260px) auto; gap: var(--s-1) var(--s-5); align-items: center; }
+.entries > li > div > :is(b, span) { display: block; overflow-wrap: anywhere; }
+.entries .word { min-width: 0; overflow-wrap: anywhere; }
+.entries .scope { white-space: pre-line; }
+.entries .next { grid-column: 1 / -1; margin: 0; font-size: var(--text-sm); }
+.elsewhere { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--s-4); }
+
+@media (max-width: 640px) {
+  .entries > li { grid-template-columns: minmax(0, 1fr) auto; }
+  .entries > li > div { grid-column: 1 / -1; }
+}

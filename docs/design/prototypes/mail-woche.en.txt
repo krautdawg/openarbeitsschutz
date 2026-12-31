@@ -1,0 +1,14 @@
+8 places open, 3 of them overdue
+
+Hello Karin,
+
+Your board shows 8 open places on 15 March 2027. 2 more dates follow within the next 30 days.
+
+3 overdue
+1 due today
+1 defect open
+3 incomplete
+
+Open the board: https://openarbeitsschutz.example/app/
+
+This summary goes to you and your deputy every Monday. Names and equipment appear only in the app.

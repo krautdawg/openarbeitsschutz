@@ -1,0 +1,6 @@
+﻿Nr;Gerät;Standort;letzte Prüfung;Frist (Monate);Ergebnis;Prüfer
+P1;Stehleiter 5 Stufen;Werkstatt;03/2026;12;i.O.;H. Birk
+P2;Formatkreissäge;Werkstatt;14.09.2025;12;i.O.;Muster Prüfdienst
+P3;Kompressor;Lager;02.02.2026;;i.O.;
+P4;Gabelstapler;Hof;22.11.2026;12;Mangel: Hupe defekt;Muster Prüfdienst
+P5;Feuerlöscher Werkstatt;Werkstatt;05.05.2025;24;i.O.;Muster Brandschutz

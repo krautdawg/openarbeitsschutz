@@ -1,0 +1,31 @@
+/* Hallmark · printed folder, A4 · theme: custom · always light · signature: a sheet that covers its painted place, a bare place where the sheet is missing · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V4 · weakest: E, primer red costs toner; only the page of a missing sheet prints a large field */
+@import url('./tokens.css');
+@import url('./base.css');
+@import url('./place.css');
+@page { size: A4; margin: 0; }
+:root { color-scheme: light; }
+body { background: var(--surface-sunk); font-size: 10.5pt; }
+.a4 { position: relative; width: 210mm; height: 297mm; margin: 0 auto 8mm; padding: 18mm 18mm 16mm 24mm; background: var(--plate); color: var(--plate-ink); overflow: clip; --surface: var(--plate); }
+.a4 header { display: flex; justify-content: space-between; gap: 8mm; padding-bottom: 3mm; border-bottom: 1pt solid var(--ink); font-size: 9.5pt; }
+.a4 > footer { position: absolute; inset: auto 18mm 10mm 24mm; display: flex; justify-content: space-between; gap: 8mm; font-size: 9pt; color: var(--ink-2); }
+h1 { margin-top: 14mm; font-size: 30pt; line-height: 1.08; }
+h2 { margin-top: 9mm; font-size: 14pt; }
+.lead { margin-top: 4mm; max-width: 130mm; font-size: 12pt; line-height: 1.45; }
+table { width: 100%; margin-top: 3mm; border-collapse: collapse; font-size: 10.5pt; }
+:is(th, td) { padding: 2.2mm 3mm 2.2mm 0; border-bottom: 0.5pt solid var(--line-strong); text-align: left; vertical-align: top; }
+tbody td:first-child { white-space: nowrap; }
+thead th { border-bottom: 1.5pt solid var(--ink); font-weight: 600; font-size: 9.5pt; }
+.r { text-align: right; white-space: nowrap; padding-right: 0; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5mm; margin-top: 4mm; padding: 3mm; background: var(--ground); print-color-adjust: exact; --cut: 4mm; --slip-due: 1.4mm; --slip-late: 4mm; }
+.grid .on { min-height: 21mm; padding: 2.5mm 3mm; font-size: 9.5pt; } .grid .on > b { font-size: 11pt; }
+.grid .place[data-form='tag'] .on { padding-left: 9mm; }
+.stand { display: flex; align-items: center; gap: 2mm; white-space: nowrap; }
+.stand .mini { width: 6mm; height: 4.4mm; --cut: 1.4mm; } .stand .mini[data-s='ok'] :is(.shape, .on), .stand .mini:is([data-s='late'], [data-s='due']) .on { background: var(--line); }
+.big { --cut: 26mm; margin-top: 10mm; }
+.big .on { min-height: 172mm; padding: 10mm; align-content: space-between; background: var(--paint); color: var(--paint-ink); font-size: 12pt; }
+.big strong { display: block; font-family: var(--font-stencil); font-weight: 800; font-size: 62pt; line-height: 0.96; }
+.big dl { display: grid; grid-template-columns: 42mm 1fr; gap: 2mm 4mm; } .big dt { font-weight: 700; }
+.write { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8mm; margin-top: 14mm; font-size: 9.5pt; color: var(--ink-2); }
+.write span { border-top: 0.75pt solid var(--ink); padding-top: 1.5mm; }
+@media print { body { background: none; } .a4 { margin: 0; break-after: page; } .a4:last-child { break-after: auto; } }

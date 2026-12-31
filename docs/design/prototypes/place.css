@@ -1,0 +1,41 @@
+/* Hallmark · component: the place on the shadow board · theme: custom · states: ok, due, late, gap, lock, unset, before, else · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: E, the slipped edge must stay readable at 6px; the word beside it carries the state, the edge only repeats it */
+/* A place is painted (--paint). A proof is a sheet that covers it. --slip is how far the sheet has moved.
+   Markup: <a class="place" data-s="late" data-form="list"><span class="shape"><span class="on">text</span></span></a>
+   data-form: list (cut corner), card (round corners), tag (hole on the left). */
+.place { display: block; min-width: 0; color: var(--ink); text-decoration: none; }
+.shape { display: block; height: 100%; padding: 0 var(--slip, 0) var(--slip, 0) 0; background: var(--paint); }
+.on { display: grid; align-content: start; gap: 2px; height: 100%; min-width: 0; padding: var(--s-3) var(--s-4); background: var(--surface); font-size: var(--text-sm); line-height: 1.35; overflow-wrap: break-word; }
+.on > b { font-size: var(--text-md); font-weight: 700; line-height: 1.25; }
+.on > span { color: var(--ink-2); }
+.on > .topic { padding-right: var(--s-3); color: var(--ink-2); }
+
+.place[data-form='list'] :is(.shape, .on) { clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%); }
+.place[data-form='card'] :is(.shape, .on) { border-radius: 12px; }
+.place[data-form='tag'] .shape { clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)); mask: radial-gradient(circle at 18px 50%, transparent 5px, var(--ink) 5.5px); }
+.place[data-form='tag'] .on { padding-left: 40px; }
+
+.place[data-s='ok'] .shape { background: var(--surface); }
+.place[data-s='due'] { --slip: var(--slip-due); }
+.place[data-s='late'] { --slip: var(--slip-late); }
+.place[data-s='gap'] .on { background: var(--paint); }
+.place[data-s='gap'] .on :is(b, span) { color: var(--paint-ink); }
+.place[data-s='lock'] .shape, .place[data-s='lock'] .on { background: var(--ink); }
+.place[data-s='lock'] .on :is(b, span) { color: var(--ink-inverse); }
+/* Marked, not painted: nobody has to prove anything here yet, or the business has to set the interval first. */
+.place:is([data-s='before'], [data-s='unset'], [data-s='else']) .shape { background: none; clip-path: none; mask: none; border: 2px solid var(--paint); border-radius: var(--radius); }
+.place:is([data-s='before'], [data-s='else']) .on { clip-path: none; background: none; }
+.place[data-s='unset'] .shape { border-style: dashed; }
+.place[data-s='unset'] .on { clip-path: none; }
+.place[data-s='else'] .shape { border: 1px dashed var(--line-strong); }
+
+/* The same shape without text, for keys and table rows. The word stands beside it. */
+.place.mini { flex: none; display: inline-block; width: 26px; height: 20px; --cut: 6px; }
+.place.mini .on { padding: 0; }
+.place.mini[data-s='late'] { --slip: 7px; }
+.place.mini[data-s='due'] { --slip: 3px; }
+
+a.place:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a.place:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@media (forced-colors: active) { .shape { border: 1px solid; } .place[data-s='gap'] .shape { border-width: 4px; } }
+@media print { .shape, .on { print-color-adjust: exact; } }

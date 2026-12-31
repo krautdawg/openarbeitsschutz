@@ -1,0 +1,115 @@
+/* OpenArbeitsschutz tokens. Replaces src/web/styles/tokens.css of the chassis: every chassis name is here, new names at the end.
+   One rule: colour appears only where something is missing. Board and rail are the light grey of machine housings,
+   proofs are sheets on it, and the red-oxide primer shows through where no sheet lies.
+   Two themes, one set of names: light-dark(light, dark). The dark palette is its own. Print is always light.
+   Contrast of every pair: node contrast.mjs */
+/* Own rules instead of the package's index.css: Overpass sits 0.1em high in its box, the overrides centre it.
+   Its middle dot (U+00B7) has no width and sits on the next letter, so the next font in the list draws that one. */
+@font-face { font-family: 'Overpass Variable'; src: url('@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; ascent-override: 98%; descent-override: 28%; unicode-range: U+0000-00B6, U+00B8-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'Overpass Variable'; src: url('@fontsource-variable/overpass/files/overpass-latin-ext-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; ascent-override: 98%; descent-override: 28%; unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F, U+20A0-20AB, U+2C60-2C7F; }
+@font-face { font-family: 'Big Shoulders Stencil Variable'; src: url('@fontsource-variable/big-shoulders-stencil/files/big-shoulders-stencil-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'Big Shoulders Stencil Variable'; src: url('@fontsource-variable/big-shoulders-stencil/files/big-shoulders-stencil-latin-ext-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F, U+20A0-20AB, U+2C60-2C7F; }
+
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces */
+  --ground: light-dark(#dde3e1, #131817);          /* the board: page */
+  --surface: light-dark(#fbfcfb, #29312f);         /* a sheet: covered places, tables, inputs */
+  --surface-sunk: light-dark(#cfd7d4, #1e2523);    /* hover, wells, skeletons */
+  --rail: light-dark(#c2ccc8, #1c2321);            /* machine grey: navigation, mail header; keep in step with BRAND.themeColor */
+  --rail-raised: light-dark(#fbfcfb, #35403d);     /* current entry: a sheet lies on it */
+  --rail-ink: light-dark(#18211f, #eaf0ee);
+  --rail-ink-muted: light-dark(#38443f, #b9c5c1);
+
+  /* Ink */
+  --ink: light-dark(#18211f, #eaf0ee);
+  --ink-2: light-dark(#3c4844, #c0cbc7);
+  --ink-3: light-dark(#4e5a56, #a3b0ab);
+  --ink-inverse: light-dark(#fbfcfb, #18211f);     /* on fields filled with --ink */
+  --ink-inverse-2: light-dark(#c3cdc9, #414d49);
+  --line: light-dark(#bac4c0, #414c49);
+  --line-strong: light-dark(#66736e, #87958f);     /* control borders */
+
+  --scrim: light-dark(rgb(24 33 31 / 0.4), rgb(0 0 0 / 0.65));
+
+  /* White plate with dark print, the same in both themes: signature field, QR code, paper preview, mail logo */
+  --plate: #fbfcfb;
+  --plate-ink: #18211f;
+
+  /* Action is ink. The primer red never marks a button: it marks the place the button fills. */
+  --accent: light-dark(#18211f, #eaf0ee);
+  --accent-hover: light-dark(#3a4743, #c6d1cd);
+  --accent-ink: light-dark(#fbfcfb, #18211f);
+  --accent-soft: light-dark(#cfd7d4, #35403d);
+  --focus: light-dark(#18211f, #eaf0ee);
+  --focus-on-inverse: light-dark(#fbfcfb, #18211f);
+
+  /* State. --ok is only "saved", never "compliant"; a covered place needs no colour. */
+  --ok: light-dark(#2b5a48, #9fcfba);
+  --ok-soft: light-dark(#d5e3dc, #24352e);
+  --warn: light-dark(#8a2f1c, #f0977a);            /* the same primer as --paint, as text */
+  --warn-soft: light-dark(#f3dcd4, #42231b);
+  --danger: light-dark(#a3093a, #ff97ab);          /* an error in the app, or a step that cannot be undone */
+  --danger-soft: light-dark(#f6dbe1, #44202a);
+  --demo: light-dark(#18211f, #eaf0ee);            /* demo banner */
+  --demo-ink: light-dark(#fbfcfb, #18211f);
+
+  /* Line colours of the chassis (calendars, tags). Free choice of the operator, never a state. */
+  --court-blau: light-dark(#3b6382, #8fb6d3);
+  --court-gruen: light-dark(#4b6b4a, #a3c4a1);
+  --court-rot: light-dark(#8f4159, #dd9fb2);
+  --court-gelb: light-dark(#7a6420, #d6c07c);
+  --court-orange: light-dark(#8a5a2b, #ddb287);
+  --court-tuerkis: light-dark(#2f6b69, #8dc4c1);
+  --court-grau: light-dark(#5e6a66, #a7b3ae);
+  --court-schwarz: light-dark(#18211f, #eaf0ee);
+
+  /* The shadow board */
+  --paint: light-dark(#8a2f1c, #d8694b);           /* red-oxide primer: this place is not covered */
+  --paint-ink: light-dark(#fff6f2, #1b0905);
+  --field: light-dark(#18211f, #29312f);           /* closed field on the landing page: what is never stored */
+  --field-ink: light-dark(#fbfcfb, #eaf0ee);
+  --field-ink-2: light-dark(#c3cdc9, #c0cbc7);
+  --slip-due: 6px;                                 /* sheet drawn back a little: due soon or today */
+  --slip-late: 18px;                               /* sheet slipped: overdue */
+  --cut: 16px;                                     /* cut corner of a list or report */
+
+  /* Type */
+  --font-text: 'Overpass Variable', 'Overpass', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Overpass Variable', 'Overpass', 'Segoe UI', system-ui, sans-serif;
+  --font-stencil: 'Big Shoulders Stencil Variable', 'Big Shoulders Stencil', 'Arial Narrow', sans-serif; /* only on --paint, 28px and up */
+  --text-xs: 0.9375rem;   /* 15px meta */
+  --text-sm: 1rem;        /* 16px tables, second lines */
+  --text-md: 1.125rem;    /* 18px body */
+  --text-lg: 1.25rem;     /* 20px item heads */
+  --text-xl: 1.5625rem;   /* 25px section heads */
+  --text-2xl: clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem);
+  --leading: 1.5;
+
+  /* Space: 8px grid, 4px half step */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+
+  --radius: 3px;
+  --control-h: 48px;
+  --rail-w: 240px;
+  --rail-w-collapsed: 72px;
+  --sheet-w: min(560px, 100vw);
+  --shadow-sheet: -12px 0 32px light-dark(rgb(24 33 31 / 0.16), rgb(0 0 0 / 0.5)), 0 0 0 1px light-dark(transparent, #414c49);
+  --shadow-pop: 0 12px 32px light-dark(rgb(24 33 31 / 0.2), rgb(0 0 0 / 0.55)), 0 0 0 1px light-dark(transparent, #414c49);
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-fast: 150ms;
+  --t-med: 220ms;
+}
+
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+@media print { :root, :root[data-theme] { color-scheme: light; } }
